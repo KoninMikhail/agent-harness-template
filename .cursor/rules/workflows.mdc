@@ -1,0 +1,25 @@
+---
+description: Pick a task workflow from .agents/workflows/ before planning or changing anything
+alwaysApply: true
+---
+
+# Workflows
+
+After reading the memory bank and before planning, pick the workflow that matches the task
+from [`.agents/workflows/README.md`](../../.agents/workflows/README.md) and follow its steps.
+Name the chosen workflow in the chat in one line.
+
+| Task, or the paths it touches | Workflow |
+| --- | --- |
+| New behavior: feature, integration, public API, config option | `feature-development.md` |
+| Wrong behavior, crash, bad output, red test | `bug-fixing.md` |
+| "update memory bank", `.agents/instructions/**`, docs drifted from code | `memory-bank-sync.md` |
+| Repository bootstrap, choosing the stack, filling placeholders, check commands | `stack-bootstrap.md` |
+
+- A task that fits two workflows follows the broader one and pulls in the steps of the narrower
+  one where its paths are touched.
+- No workflow fits (a question, a one-line typo, a config tweak with no behavior change): say so
+  and work without one. The skills and rules still apply.
+- A workflow orders the steps; the skills and role prompts it links to define how. When they
+  disagree, follow the skill and fix the workflow in a `docs(agents)` commit.
+- The stop gate of `autonomous-task` applies inside every workflow.

@@ -1,0 +1,34 @@
+# Dependencies
+node_modules/
+.venv/
+venv/
+vendor/
+
+# Build output
+dist/
+build/
+out/
+target/
+bin/
+*.tsbuildinfo
+
+# Env / secrets
+.env
+.env.*
+!.env.example
+
+# Ephemeral workspaces / runtime artifacts
+.cache/
+coverage/
+graphify-out/
+*.log
+tmp/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+*.swp
+
+# Local agent state
+.agents/local/

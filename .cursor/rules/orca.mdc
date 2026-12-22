@@ -1,0 +1,28 @@
+---
+description: Orca visibility — no invisible background work; use visible Orca workers and terminals
+alwaysApply: true
+---
+
+# Orca integration
+
+- Resolve the CLI: `$ORCA_CLI_COMMAND` if set; otherwise `orca` inside an Orca terminal/chat; on
+  Linux outside Orca use `orca-ide`. Never run bare `orca` outside an Orca terminal on Linux — it
+  starts the GNOME screen reader.
+- Before Orca work, load the `orca-cli` skill; before delegating or coordinating workers, load the
+  `orchestration` skill. Version-matched details live in those skills.
+- **Never start hidden background work:** no Cursor Task with `run_in_background: true`, no Shell
+  with `is_background: true`, no `&` / `nohup` / `disown` / `setsid` / `tmux` / `screen`, and no
+  launching other agents directly from shell.
+- Parallel, long-running, or file-changing work goes through visible Orca workers or terminals:
+  - `orca orchestration worker-start --environment local --spec "<brief>" --worktree current --agent <agent> --task-title "<title>" --display-name "<title>" --keep-open --json`
+  - `orca terminal create --worktree active --title "<TITLE>" --command "<cmd>" --json`
+- Cursor Task subagents are allowed only as foreground, read-only research that finishes within
+  the same turn and is summarized in the final answer. Everything that edits files, runs commands,
+  or outlives one step goes to an Orca worker.
+- Announce every started worker or terminal with its title, dispatch id or terminal handle, and
+  how to inspect it. End the turn after starting Orca workers and let Orca wake you; do not poll.
+- Keep the Orca UI legible: update workspace metadata with
+  `orca worktree set --worktree active --comment "<status>" --workspace-status in-progress --json`;
+  mark `in-review --unread` when the result is ready for the user.
+- Full guide: [`docs/02-guides/working-with-orca.md`](../../docs/02-guides/working-with-orca.md).
+  If Orca is unavailable, say so and use plain foreground tools.
